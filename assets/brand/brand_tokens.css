@@ -1,0 +1,53 @@
+/* ============================================================
+   Ubuntu Intelligence — LOCKED BRAND TOKENS
+   Single source of truth for colour, type, spacing, layout.
+   Quality Lockdown Pass — 2026-06-14
+   Do not fork these values per page. Import this file.
+   ============================================================ */
+:root{
+  /* -- Colour ------------------------------------------------ */
+  --black:#080A0C;        /* background */
+  --panel:#0D1117;        /* card / panel */
+  --panel2:#111820;       /* raised panel */
+  --sand:#F5EDD8;         /* light sections */
+  --gold:#C8A96E;         /* primary brand */
+  --cyan:#00D4FF;         /* civic accent */
+  --green:#00FF88;        /* live/positive — use sparingly, evidence only */
+  --red:#FF4466;          /* risk/pressure */
+  --muted:#4A5568;
+  --border:rgba(200,169,110,0.15);
+  --border2:rgba(0,212,255,0.12);
+  --text:#E2E8F0;
+  --text-dim:#94A3B8;
+
+  /* -- Typography -------------------------------------------- */
+  --font-heading:"Oswald","Bebas Neue","Arial Narrow",sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","Space Mono",monospace;
+
+  /* -- Spacing scale ----------------------------------------- */
+  --space-xs:6px;
+  --space-sm:10px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:40px;
+  --space-2xl:72px;
+  --space-3xl:96px;
+
+  /* -- Layout ------------------------------------------------ */
+  --max-content:1180px;
+  --section-pad-desktop:72px;   /* max, except hero */
+  --section-pad-mobile:44px;    /* max */
+  --card-pad:24px;
+  --grid-gap:24px;
+}
+
+/* Heading defaults — condensed, uppercase */
+.ui-heading{
+  font-family:var(--font-heading);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  line-height:0.95;
+}
+/* Mono is for labels / timestamps / status / file names ONLY */
+.ui-mono{font-family:var(--font-mono);letter-spacing:0.02em}
