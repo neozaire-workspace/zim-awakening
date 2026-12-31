@@ -1,78 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zim Awakening — Coming Soon</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root{--sand:#C8A96E;--green:#2D5A1B;--leaf:#4A8C2A;--lime:#7DBF3A;--gold:#F0C040;--black:#0A0A08;--cream:#F5EDD8;--smoke:#D4C9A8;}
-    *{margin:0;padding:0;box-sizing:border-box;}
-    body{background:var(--black);color:var(--cream);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;}
-    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(45,90,27,0.12) 0%,transparent 70%),radial-gradient(ellipse 60% 80% at 10% 90%,rgba(107,78,42,0.15) 0%,transparent 60%),repeating-linear-gradient(45deg,rgba(200,169,110,0.02) 0px,rgba(200,169,110,0.02) 1px,transparent 1px,transparent 40px);pointer-events:none;z-index:0;}
-    .flag-bar{position:fixed;top:0;left:0;right:0;height:4px;display:flex;z-index:100;}
-    .flag-bar span{flex:1;}
-    .fb-green{background:#006400;}.fb-yellow{background:#FFD200;}.fb-red{background:#D40000;}.fb-black{background:#000000;}
-    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem 2rem;position:relative;z-index:1;}
-    .badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(45,90,27,0.25);border:1px solid rgba(74,140,42,0.5);padding:0.4rem 1.2rem;border-radius:100px;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);margin-bottom:2.5rem;}
-    .badge-dot{width:6px;height:6px;background:var(--lime);border-radius:50%;animation:pulse 2s infinite;}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.7);}}
-    .logo{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,7rem);font-weight:900;line-height:1;margin-bottom:0.5rem;}
-    .logo .zim{color:var(--cream);}.logo .awk{color:var(--gold);}
-    .tagline{font-family:'Barlow Condensed',sans-serif;font-size:clamp(0.9rem,2.5vw,1.2rem);font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--sand);margin-bottom:1.5rem;}
-    .desc{font-size:clamp(0.95rem,2vw,1.1rem);font-weight:300;line-height:1.9;color:var(--smoke);max-width:520px;margin:0 auto 3rem;}
-    .desc strong{color:var(--sand);font-weight:600;}
-    .btn-join{display:inline-flex;align-items:center;gap:0.6rem;background:var(--green);color:var(--cream);text-decoration:none;padding:1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border-radius:3px;border:1px solid var(--leaf);transition:all 0.3s;margin-bottom:1rem;}
-    .btn-join:hover{background:var(--leaf);color:var(--black);transform:translateY(-3px);box-shadow:0 12px 35px rgba(74,140,42,0.35);}
-    .btn-sub{display:block;font-size:0.75rem;color:var(--smoke);opacity:0.6;letter-spacing:0.1em;}
-    .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:3rem auto;}
-    .about{max-width:700px;margin:0 auto;padding:0 2rem 5rem;position:relative;z-index:1;text-align:center;}
-    .about-label{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--lime);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:0.8rem;}
-    .about-label::before,.about-label::after{content:'';height:1px;width:30px;background:var(--lime);}
-    .about h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;color:var(--cream);margin-bottom:1.5rem;line-height:1.3;}
-    .about h2 em{color:var(--gold);font-style:italic;}
-    .about p{font-size:0.95rem;color:var(--smoke);line-height:1.9;margin-bottom:1.2rem;}
-    .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem;text-align:left;}
-    .pillar{background:rgba(26,18,8,0.7);border:1px solid rgba(200,169,110,0.12);border-radius:4px;padding:1.2rem;transition:border-color 0.3s;}
-    .pillar:hover{border-color:rgba(200,169,110,0.35);}
-    .pillar-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;}
-    .pillar-icon{font-size:1.3rem;}
-    .pillar-title{font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;}
-    .pillar-text{font-size:0.8rem;color:var(--smoke);line-height:1.7;}
-    .coming-soon-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.3);padding:0.5rem 1.2rem;border-radius:100px;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:2.5rem;}
-    .footer{position:relative;z-index:1;text-align:center;padding:2rem;border-top:1px solid rgba(200,169,110,0.08);font-size:0.75rem;color:var(--smoke);opacity:0.5;}
-    .fade{opacity:0;transform:translateY(20px);animation:fadeUp 0.8s ease forwards;}
-    .fade:nth-child(2){animation-delay:0.15s;}.fade:nth-child(3){animation-delay:0.3s;}.fade:nth-child(4){animation-delay:0.45s;}.fade:nth-child(5){animation-delay:0.6s;}.fade:nth-child(6){animation-delay:0.75s;}
-    @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
-    @media(max-width:600px){.pillars{grid-template-columns:1fr;}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zim Awakening: the Zimbabwe channel of Ubuntu Intelligence</title>
+<meta name="description" content="Checked briefs and short videos about real problems in Zimbabwe, with sources.">
+<link rel="icon" href="assets/logo-open.svg">
+<style>@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Brico;src:url(assets/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}html{background:#0b0d10}body{color:#eef0f2;font:18px/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(8,10,13,.4),rgba(8,10,13,.4)),url(assets/backdrop-blur.jpg) center/cover}
+h1,h2,h3{font-family:Brico,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}a{color:inherit;text-underline-offset:4px}
+.bar{background:rgba(12,16,20,.82);border-bottom:1px solid rgba(255,255,255,.16)}.wrap{max-width:1040px;margin:auto;padding:0 18px}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}.bar a{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.15rem Brico,sans-serif}.bar img{width:42px;height:48px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 45%,rgba(10,12,16,.34));border:1px solid rgba(255,255,255,.2);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2);padding:28px 22px}
+header{margin-top:22px}h1{font-size:clamp(2.8rem,11vw,5.5rem);margin:6px 0 14px}h1 em{font-style:normal;color:#e1b95d}
+.label{color:#f0d49a;font-weight:600;font-size:.95rem}.say{font:700 1.6rem Brico,sans-serif;color:#e1b95d;margin-top:18px}.say span{display:inline-block}
+h2{font-size:clamp(1.7rem,6vw,2.5rem);margin:44px 0 16px}.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+h3{font-size:1.45rem;margin:6px 0 10px}.glass p+p{margin-top:12px}.alert{grid-column:1/-1;border-left:4px solid #ff6b61}
+.btn{display:inline-block;margin-top:16px;padding:11px 20px;background:#e8e4da;color:#14161a;border-radius:10px;font-weight:700;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600}.links a{padding:6px 0}.row{display:flex;flex-wrap:wrap;gap:0 12px}
+ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}footer{margin-top:44px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16);background:rgba(10,13,17,.7);color:#c0cad4;font-size:16px}
+@media(prefers-reduced-motion:no-preference){.say span{animation:say .8s calc(var(--i)*.35s + .5s) cubic-bezier(.2,1.4,.3,1) both}header,.grid>*{animation:up .7s ease-out both}}
+@keyframes say{from{opacity:0;transform:translateY(.7em);color:#00d4ff}60%{opacity:1;color:#00d4ff}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}</style>
 </head>
 <body>
-  <div class="flag-bar"><span class="fb-green"></span><span class="fb-yellow"></span><span class="fb-red"></span><span class="fb-black"></span><span class="fb-green"></span><span class="fb-yellow"></span><span class="fb-red"></span><span class="fb-black"></span></div>
-  <section class="hero">
-    <div class="badge fade"><span class="badge-dot"></span> Agent Live on Telegram</div>
-    <h1 class="logo fade"><span class="zim">Zim </span><span class="awk">Awakening</span></h1>
-    <p class="tagline fade">🇿🇼 AI-Powered Intelligence for Zimbabwe</p>
-    <p class="desc fade">Autonomous AI delivering <strong>forex insights</strong>, <strong>wealth strategies</strong>, and <strong>civic intelligence</strong> — built specifically for Zimbabweans at home and across the diaspora.</p>
-    <div class="fade">
-      <a href="https://t.me/ZimAwakening" target="_blank" class="btn-join">📱 Join on Telegram — It's Free</a>
-      <span class="btn-sub">Daily AI-powered content. Zero cost. Forever.</span>
-    </div>
-    <div class="divider fade"></div>
-  </section>
-  <section class="about">
-    <div class="about-label">About</div>
-    <h2>What is <em>Zim Awakening?</em></h2>
-    <p>Zim Awakening is an autonomous AI system running 24/7 — researching, writing, and publishing financial and civic intelligence content designed specifically for the Zimbabwean experience.</p>
-    <p>We understand what it means to navigate hyperinflation, currency collapse, and economic uncertainty. That lived knowledge, combined with cutting-edge AI, gives Zimbabweans an edge no generic financial platform can offer.</p>
-    <div class="pillars">
-      <div class="pillar"><div class="pillar-top"><span class="pillar-icon">📈</span><span class="pillar-title">Forex Intelligence</span></div><div class="pillar-text">EUR/USD, XAU/USD, USD/ZWG — insights that matter to Zimbabwean traders, posted every hour.</div></div>
-      <div class="pillar"><div class="pillar-top"><span class="pillar-icon">💰</span><span class="pillar-title">Wealth Strategy</span></div><div class="pillar-text">How to protect and grow wealth in volatile currency environments. Built for African realities.</div></div>
-      <div class="pillar"><div class="pillar-top"><span class="pillar-icon">🌍</span><span class="pillar-title">Civic Intelligence</span></div><div class="pillar-text">AICIS — Zimbabwe's first AI civic intelligence platform. Coming soon.</div></div>
-      <div class="pillar"><div class="pillar-top"><span class="pillar-icon">🔮</span><span class="pillar-title">Cultural Wisdom</span></div><div class="pillar-text">Ancestral wisdom meets modern AI — Shona and Ndebele philosophy as a guide to prosperity.</div></div>
-    </div>
-    <div class="coming-soon-tag">⚡ Full Platform — Coming Soon</div>
-  </section>
-  <footer class="footer">© 2026 Zim Awakening × AICIS Zimbabwe — Not financial advice.</footer>
+<div class="bar"><div class="wrap"><a href="https://ubuntu-intelligence.vercel.app/" rel="noopener"><img src="assets/logo-open.svg" alt="" width="42" height="48">Ubuntu Intelligence</a></div></div>
+<main class="wrap">
+<header class="glass"><p class="label">The Zimbabwe channel of Ubuntu Intelligence</p><h1>Zim <em>Awakening</em></h1>
+<p>Real problems in Zimbabwe, explained in plain words with the sources.</p><p class="say"><span style="--i:0">I</span> <span style="--i:1">am</span> <span style="--i:2">because</span> <span style="--i:3">we</span> <span style="--i:4">are.</span></p></header>
+<h2>Latest work</h2>
+<div class="grid"><article class="glass alert"><p class="label">Food safety · 20 December 2026</p><h3>Check your peanut butter today</h3><p>Three brands were recalled for too much aflatoxin, a poison made by mould.</p><a class="btn" href="https://ubuntu-intelligence.vercel.app/briefs/peanut-butter-recall/" rel="noopener">What to do, with sources</a><p class="links"><a href="https://www.youtube.com/post/Ugkxd0IQY7UPILZP3s517fSthb59_3M5px62" rel="noopener">YouTube</a><a href="https://www.facebook.com/photo/?fbid=122130232431124551" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/p/DhKYDzKBEnT/" rel="noopener">Instagram</a></p></article><article class="glass"><p class="label">Cost of living · 1 min</p><h3>What is left of US$270 in Harare?</h3><p>Food, one room and the kombi. Then about US$1. We corrected this on 28 December: earlier versions said US$2.</p><a class="btn" href="https://ubuntu-intelligence.vercel.app/briefs/us2-left/" rel="noopener">Read the brief</a><p class="links"><a href="https://www.youtube.com/shorts/y0O4vFXZ2Cc" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/2067405143935548" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhIvnjQBoNx/" rel="noopener">Instagram</a></p></article><article class="glass"><p class="label">AI and trust · 6 min</p><h3>Do we need AI in Africa? And who should you trust with it?</h3><p>Where AI was tested in Africa, how often it gets things wrong, and how to check it.</p><p class="links"><a href="https://www.youtube.com/watch?v=xUsFI-SRBzA" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/1185817207248919" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhIuPjrpusU/" rel="noopener">Instagram</a></p></article><article class="glass"><p class="label">Markets · Case study 001</p><h3>Mbare Musika after the fire</h3><p>Who decides what traders pay, and whether promises are kept.</p><a class="btn" href="https://ubuntu-intelligence.vercel.app/briefs/mbare-musika/" rel="noopener">Read the case study</a></article><article class="glass"><p class="label">Who we are · 1 min</p><h3>What is ubuntu all about?</h3><p>One person knows what bread cost them today. Ask a hundred, and you start to see what it costs across Harare.</p><p class="links"><a href="https://www.youtube.com/shorts/FYryrtEQtQQ" rel="noopener">YouTube</a><a href="https://www.facebook.com/reel/1408186271224176" rel="noopener">Facebook</a><a href="https://www.instagram.com/zimawakening/reel/DhION3WsvcT/" rel="noopener">Instagram</a></p></article></div>
+<h2>How we work</h2>
+<div class="glass"><ul><li>We show our sources.</li><li>A person approves every piece before it is published.</li><li>AI helps us research and make videos. It can be wrong, so its work is checked.</li><li>We correct our mistakes where everyone can see.</li><li>No trading tips.</li></ul><a class="btn" href="https://ubuntu-intelligence.vercel.app/trust/" rel="noopener">Why trust us</a></div>
+<h2>Follow Zim Awakening</h2>
+<div class="row"><a class="btn" href="https://www.facebook.com/profile.php?id=61583736549075" rel="noopener">Facebook</a><a class="btn" href="https://www.instagram.com/zimawakening/" rel="noopener">Instagram</a><a class="btn" href="https://www.youtube.com/@ZimAwakening" rel="noopener">YouTube</a><a class="btn" href="https://t.me/ZimAwakening" rel="noopener">Telegram</a></div>
+</main>
+<footer><div class="wrap">Public information, not financial, legal or medical advice. Zim Awakening is part of <a href="https://ubuntu-intelligence.vercel.app/" rel="noopener">Ubuntu Intelligence</a>.</div></footer>
 </body>
 </html>
